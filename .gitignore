@@ -1,0 +1,29 @@
+# Allow-list: everything is ignored unless named here. The rules forbid putting the dataset on GitHub.
+/*
+!/.gitignore
+!/README.md
+!/docs/
+!/baseline/
+!/finetune/
+!/analysis/
+!/submissions/
+!/package/
+!/LICENSE
+/baseline/model/
+/analysis/data-overview.html
+/analysis/visuals_data.json
+*.csv
+*.joblib
+*.safetensors
+*.zip
+*.log
+__pycache__/
+
+# Organizers' documents and internal notes stay local
+/docs/rules.md
+/docs/sentiment.md
+/docs/relevance.md
+/docs/code-submission.md
+/docs/retrospective.html
+/package/solution/
+/README.team.md

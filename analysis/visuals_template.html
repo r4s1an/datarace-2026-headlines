@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Headline data overview</title>
+<style>
+:root{color-scheme:light;--page:#f9f9f9;--s:#fff;--ink:#191919;--ink2:#666;--grid:#e7e7e7;--base:#c2c2c2;--ring:rgba(11,11,11,.1);--neg:#f47230;--neu:#00b894;--pos:#257de0;--no:#f2a600;--yes:#6a4ce2;--one:#257de0}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--page:#0b0b0b;--s:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--base:#474747;--ring:rgba(255,255,255,.1);--neg:#e76624;--neu:#00a888;--pos:#338ced;--no:#d28e05;--yes:#9887ef;--one:#338ced}}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:32px 20px 64px}h1{font-size:28px;line-height:1.2;margin:0 0 8px}h2{font-size:19px;line-height:1.3;margin:0 0 4px}h3{font-size:14px;margin:0 0 10px}
+p{margin:0 0 12px;max-width:72ch}.sub{color:var(--ink2)}section{background:var(--s);border:1px solid var(--ring);border-radius:10px;padding:22px;margin-top:18px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:28px;margin-top:16px}.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:28px;margin-top:16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:20px}.tile{background:var(--s);border:1px solid var(--ring);border-radius:10px;padding:14px 16px}.tile b{display:block;font-size:26px;line-height:1.25;font-weight:600}.tile span{color:var(--ink2);font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--ink2);margin:12px 0}.legend i,.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.seg{display:flex;gap:2px;height:28px;margin:4px 0 14px}.seg div{border-radius:4px;color:#fff;font-size:13px;line-height:28px;padding-left:8px;min-width:2px;white-space:nowrap}.seg .dk{color:#0b0b0b}
+.row{display:grid;grid-template-columns:var(--lw,130px) 1fr;gap:10px;align-items:center;margin:7px 0;font-size:13px}.row .l{color:var(--ink);overflow-wrap:anywhere}.track{position:relative;height:18px;border-left:1px solid var(--base);padding-right:56px}.in{position:relative;height:18px}.bar{height:18px;border-radius:0 4px 4px 0;position:absolute;left:0}.val{position:absolute;line-height:18px;padding-left:6px;font-variant-numeric:tabular-nums}
+.ref{position:absolute;top:-4px;bottom:-4px;border-left:1.5px dashed var(--ink2)}
+.cm{border-collapse:separate;border-spacing:2px;font-size:13px;width:100%}.cm th{font-weight:500;color:var(--ink2);padding:6px;text-align:center}.cm th:first-child{text-align:left}.cm td{height:58px;text-align:center;border-radius:4px;font-size:16px}
+details{margin-top:12px;font-size:13px}summary{cursor:pointer;color:var(--ink2)}table.d{border-collapse:collapse;margin-top:8px}table.d td,table.d th{text-align:left;padding:4px 16px 4px 0;border-bottom:1px solid var(--grid);font-variant-numeric:tabular-nums}
+.filters{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}.filters label{font-size:13px;color:var(--ink2);display:grid;gap:4px}select,input{font:inherit;font-size:14px;color:var(--ink);background:var(--s);border:1px solid var(--base);border-radius:6px;padding:7px 9px}input{width:min(240px,80vw)}
+.wrap{max-height:640px;overflow:auto;border:1px solid var(--grid);border-radius:8px}.t{border-collapse:collapse;width:100%;font-size:14px;min-width:640px}.t th{position:sticky;top:0;background:var(--s);text-align:left;font-size:13px;color:var(--ink2);font-weight:500;padding:9px 12px;box-shadow:0 1px 0 var(--grid)}.t td{padding:9px 12px;border-top:1px solid var(--grid);vertical-align:top}.t td:nth-child(n+2){white-space:nowrap}.num{font-variant-numeric:tabular-nums;text-align:right!important}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--s);font-size:13px;padding:6px 9px;border-radius:6px;max-width:280px;display:none;z-index:9}[data-tip]:focus-visible{outline:2px solid var(--pos);outline-offset:2px}
+</style></head><body><main>
+<h1>What our headline data looks like</h1>
+<p class="sub">Datathon, 17 December 2026. Training data only. Confidential competition data: keep this file inside the team.</p>
+<div class="tiles" id="tiles"></div>
+<section><h2>1. Share of each label in the training data</h2><p class="sub">Percentage of training rows per label. Macro F1 weighs every label equally, so Neqativ counts for a third of the Sentiment score despite being the smallest.</p><div id="c1"></div></section>
+<section><h2>2. How often headlines repeat in the training data</h2><p class="sub">Percentage of training rows, grouped by how many times the same headline appears (ignoring case, punctuation and tags like VİDEO).</p><div class="two" id="c2"></div></section>
+<section><h2>3. CV score by split method, compared with the public leaderboard</h2><p class="sub">Macro F1 of the same simple model under four CV splits. The dashed line is our public leaderboard score. The “ours” split averages 5 folds; the other Relevance bars use 2 of 5 folds, so they are approximate.</p><div class="two" id="c3"></div></section>
+<section><h2>4. Confusion matrix: true label vs the simple model's guess</h2><p class="sub">Each row shows how headlines with that true label were guessed. Rows add up to 100%; the diagonal is correct. The most common Sentiment mix-up is Neytral with Pozitiv.</p><div class="two" id="c4"></div></section>
+<section><h2>5. Share of each label by script: Latin vs Cyrillic</h2><p class="sub">Percentage of training rows per label. Latin script is mostly Azerbaijani; Cyrillic is mostly Russian.</p><div id="c5"></div></section>
+<section><h2>6. Words most tied to each label</h2><p class="sub">Of the different headlines containing the word, the share with that label. Words are picked by how strongly they lean to the label, given how often they appear. These are word statistics, not the model's own weights.</p><h3 style="margin-top:18px">Sentiment</h3><div class="three" id="c6"></div><h3 style="margin-top:26px">Relevance</h3><div class="two" id="c7" style="margin-top:0"></div></section>
+<section><h2>7. Training headlines the simple model got wrong</h2><p class="sub" id="cn"></p><p>Look for a rule the specialists seem to follow that the model misses, or labels that look like mistakes.</p>
+<div class="filters"><label>Competition<select id="ft"><option value="sentiment">Sentiment</option><option value="relevance">Relevance</option></select></label><label>Specialists said<select id="fy"></select></label><label>Model guessed<select id="fp"></select></label><label>Sort by<select id="fs"><option value="c">Model most sure</option><option value="u">Model least sure</option><option value="n">Most copies</option></select></label><label>Search<input id="fq" type="search" placeholder="Word in headline"></label></div>
+<p class="sub" id="cc" aria-live="polite"></p><div class="wrap" tabindex="0"><table class="t"><thead><tr><th>Headline</th><th>Specialists</th><th>Model</th><th class="num">Model sure</th><th class="num">Copies</th></tr></thead><tbody id="tb"></tbody></table></div></section>
+</main><div id="tip"></div>
+<script>
+const D=/*DATA*/;
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),F=n=>n.toLocaleString('en-US');
+const N={Neqativ:'Neqativ',Neytral:'Neytral',Pozitiv:'Pozitiv',0:'Not relevant',1:'Relevant'},C={Neqativ:'--neg',Neytral:'--neu',Pozitiv:'--pos',0:'--no',1:'--yes'},S=D.sentiment,R=D.relevance;
+const leg=ls=>`<div class="legend">${ls.map(l=>`<span><i style="background:var(${C[l]})"></i>${N[l]}</span>`).join('')}</div>`;
+const seg=(ps,ls)=>`<div class="seg">${ls.map((l,i)=>`<div tabindex="0" class="${l==0?'dk':''}" style="width:${ps[i]}%;background:var(${C[l]})" data-tip="${N[l]}: ${ps[i].toFixed(1)}%">${ps[i]>=9?ps[i].toFixed(0)+'%':''}</div>`).join('')}</div>`;
+const bars=(rs,max,fmt,col,lw,ref)=>rs.map(r=>`<div class="row" style="--lw:${lw}"><span class="l">${E(r.l)}</span><div class="track" tabindex="0" data-tip="${E(r.t)}"><div class="in"><div class="bar" style="width:${r.v/max*100}%;background:var(${col})"></div>${ref?`<div class="ref" style="left:${ref/max*100}%"></div>`:''}<span class="val" style="left:${Math.max(r.v,ref&&r.v>ref-.15*max?ref:0)/max*100}%">${fmt(r.v)}</span></div></div></div>`).join('');
+const tab=(h,rs)=>`<details><summary>Show as table</summary><table class="d"><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rs.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></details>`;
+$('tiles').innerHTML=[[F(S.rows),'Sentiment training rows'],[F(S.unique),'different Sentiment headlines'],[F(R.rows),'Relevance training rows'],[F(R.unique),'different Relevance headlines']].map(t=>`<div class="tile"><b>${t[0]}</b><span>${t[1]}</span></div>`).join('');
+const sh=o=>o.labels.map(l=>o.counts[l]/o.rows*100);
+$('c1').innerHTML=leg(S.labels)+'<h3>Sentiment</h3>'+seg(sh(S),S.labels)+leg(R.labels)+'<h3>Relevance</h3>'+seg(sh(R),R.labels)+tab(['Label','Rows','Share'],[S,R].flatMap(o=>o.labels.map((l,i)=>[N[l],F(o.counts[l]),sh(o)[i].toFixed(1)+'%'])));
+$('c2').innerHTML=[['Sentiment',S],['Relevance',R]].map(([n,o])=>`<div><h3>${n}</h3>`+bars(o.repeats.map(r=>({l:r.bin=='1'?'Appears once':r.bin+' times',v:r.rows/o.rows*100,t:`${F(r.rows)} rows from ${F(r.heads)} different headlines`})),60,v=>v.toFixed(0)+'%','--one','110px')+tab(['Copies','Rows','Different headlines'],o.repeats.map(r=>[r.bin,F(r.rows),F(r.heads)]))+'</div>').join('');
+const sp=['Random','Identical kept together','Similar kept together (ours)','Similar, looser match'];
+$('c3').innerHTML=[['Sentiment',[.943,.859,.788,.743],.789],['Relevance',[.917,.874,.847,.829],.805]].map(([n,v,p])=>`<div><h3>${n}: public score ${p}</h3>`+bars(v.map((x,i)=>({l:sp[i],v:x,t:`${sp[i]}: ${x} (public ${p})`})),1,x=>x.toFixed(3),'--one','150px',p)+'</div>').join('');
+const ramp=['#cce3fd','#b6d5f8','#9dc8f7','#84b9f3','#6aabf1','#519ced','#338ced','#257de0','#2370cd','#1b64be','#1757ac'];
+$('c4').innerHTML=[['Sentiment',S],['Relevance',R]].map(([n,o])=>`<div><h3>${n}</h3><table class="cm"><tr><th>True label</th>${o.labels.map(l=>`<th>guessed ${N[l]}</th>`).join('')}</tr>${o.cm.map((r,i)=>{const s=r.reduce((a,b)=>a+b);return `<tr><th>${N[o.labels[i]]}</th>${r.map((x,j)=>{const p=x/s,k=Math.min(10,Math.floor(p*11));return `<td tabindex="0" style="background:${ramp[k]};color:${k>6?'#fff':'#0b0b0b'}" data-tip="${F(x)} of ${F(s)} ${N[o.labels[i]]} headlines were guessed ${N[o.labels[j]]}">${(p*100).toFixed(0)}%</td>`}).join('')}</tr>`}).join('')}</table></div>`).join('');
+const ln={az:'Latin script',ru:'Cyrillic script'};
+$('c5').innerHTML=[['Sentiment',S],['Relevance',R]].map(([n,o])=>`<h3 style="margin-top:14px">${n}</h3>`+leg(o.labels)+['az','ru'].map(g=>`<div class="sub" style="font-size:13px">${ln[g]}, ${F(o.lang[g].rows)} rows</div>`+seg(o.labels.map(l=>o.lang[g][l]),o.labels)).join('')).join('')+tab(['Competition','Script','Label','Share'],[['Sentiment',S],['Relevance',R]].flatMap(([n,o])=>['az','ru'].flatMap(g=>o.labels.map(l=>[n,ln[g],N[l],o.lang[g][l]+'%']))));
+const words=o=>o.labels.map(l=>`<div><h3><i class="dot" style="background:var(${C[l]})"></i>${N[l]}</h3>`+bars(o.words[l].map(w=>({l:w.w,v:w.share,t:`“${w.w}”: ${w.share}% of ${F(w.n)} headlines are ${N[l]}`})),100,v=>v+'%',C[l],'110px')+'</div>').join('');
+$('c6').innerHTML=words(S);$('c7').innerHTML=words(R);
+const tg=l=>`<i class="dot" style="background:var(${C[l]})"></i>${N[l]}`;
+function opts(){const o=D[$('ft').value];for(const k of ['fy','fp'])$(k).innerHTML='<option value="">Any</option>'+o.labels.map(l=>`<option value="${l}">${N[l]}</option>`).join('');draw()}
+function draw(){const o=D[$('ft').value],q=$('fq').value.toLocaleLowerCase('az'),s=$('fs').value;
+let r=o.confusing.filter(x=>(!$('fy').value||x.y==$('fy').value)&&(!$('fp').value||x.p==$('fp').value)&&(!q||x.t.toLocaleLowerCase('az').includes(q)));
+r.sort((a,b)=>s=='n'?b.n-a.n:s=='u'?a.c-b.c:b.c-a.c);
+$('cn').textContent=`The simple model got ${F(o.wrong_unique)} of ${F(o.unique)} different headlines wrong. This is a random sample of ${o.confusing.length}, equal per type of mistake, so it does not show how common each type is.`;
+$('cc').textContent=r.length?`${r.length} headlines`:'No headlines match. Clear the search or set the filters to Any.';
+$('tb').innerHTML=r.map(x=>`<tr><td>${E(x.t)}</td><td>${tg(x.y)}</td><td>${tg(x.p)}</td><td class="num">${x.c}%</td><td class="num">${x.n}</td></tr>`).join('')}
+$('ft').onchange=opts;for(const k of ['fy','fp','fs'])$(k).onchange=draw;$('fq').oninput=draw;opts();
+const T=$('tip'),show=(e,x,y)=>{T.textContent=e.dataset.tip;T.style.display='block';T.style.left=Math.max(8,Math.min(x+12,innerWidth-T.offsetWidth-8))+'px';T.style.top=Math.max(8,y-T.offsetHeight-10)+'px'};
+addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]');t?show(t,e.clientX,e.clientY):T.style.display='none'});
+addEventListener('focusin',e=>{if(e.target.dataset.tip){const b=e.target.getBoundingClientRect();show(e.target,b.left,b.top)}});addEventListener('focusout',()=>T.style.display='none');
+</script></body></html>

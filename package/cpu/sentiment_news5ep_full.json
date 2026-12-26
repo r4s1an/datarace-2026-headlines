@@ -1,0 +1,18 @@
+{
+ "name": "sentiment_news5ep_full",
+ "task": "sentiment",
+ "cutoff": null,
+ "returncode": 0,
+ "wall_clock_min": 65.2,
+ "peak_memory_gb": 3.94,
+ "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+ "cores": 4,
+ "ram_gb": 31.3,
+ "python": "3.13.18",
+ "os": "Linux-6.18.55+-x86_64-with-glibc2.39",
+ "gpu_visible": false,
+ "internet": "off",
+ "torch": "2.11.0+cpu",
+ "transformers": "5.20.2",
+ "same_rows": "45,808"
+}
